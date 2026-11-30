@@ -40,8 +40,7 @@ Check Apache service:**
 ansible allservers -a "systemctl status httpd"
 
 **Access the application:
-http://<dev-public-ip>
-http://<test-public-ip>**
+Public IP of Dev and test node
 
 **Outcome**
 Successfully deployed a Netflix-style login page on both Dev and Test servers using a centralized Ansible Control Node.
