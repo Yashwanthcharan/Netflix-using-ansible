@@ -1,0 +1,37 @@
+---
+- hosts: all
+  become: yes
+
+  tasks:
+
+    - name: installing apache server
+      yum:
+        name: httpd
+        state: present
+
+    - name: activating apache server
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: installing git
+      yum:
+        name: git
+        state: present
+
+    - name: clone netflix repo
+      git:
+        repo: "https://github.com/CleverProgrammers/pwj-netflix-clone.git"
+        dest: "/tmp/netflix-clone"
+
+    - name: remove old website files
+      shell: rm -rf /var/www/html/*
+
+    - name: copy website files
+      shell: cp -r /tmp/netflix-clone/* /var/www/html/
+
+    - name: restart apache
+      service:
+        name: httpd
+        state: restarted

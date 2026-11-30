@@ -1,0 +1,46 @@
+---
+- hosts: all
+  become: yes
+
+  tasks:
+
+    - name: installing apache
+      yum:
+        name: httpd
+        state: present
+
+    - name: starting apache
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: installing mariadb
+      yum:
+        name: mariadb105-server
+        state: present
+
+    - name: starting mariadb
+      service:
+        name: mariadb
+        state: started
+        enabled: yes
+
+    - name: installing python
+      yum:
+        name: python3
+        state: present
+
+    - name: installing php
+      yum:
+        name: php
+        state: present
+
+    - name: creating php page
+      copy:
+        dest: /var/www/html/index.php
+        content: |
+          <?php
+          echo "<h1>LAMP Stack Deployed Successfully using Ansible</h1>";
+          ?>
+
