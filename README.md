@@ -39,7 +39,7 @@ ansible-playbook netflix.yml -b
 Check Apache service:**
 ansible allservers -a "systemctl status httpd"
 
-**Access the application:
+**Access the application:**
 Public IP of Dev and test node
 
 **Outcome**
